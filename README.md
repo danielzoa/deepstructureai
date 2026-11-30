@@ -1,5 +1,126 @@
 # DeepStructureAI
 
+**A research workspace for documents, memory, knowledge graphs, and critical review of ideas.**
+
+Built by [Daniel Dornelles Avramidis](https://github.com/danielzoa), an independent developer from Brazil.
+
+[Start here](#start-here) · [Architecture](#repository-map) · [CLI reference](#referência-cli-em-português) · [Contributing](CONTRIBUTING.md)
+
+## Purpose and current scope
+
+DeepStructureAI explores how an AI assistant can keep research organized: retrieve document context, maintain explicit memories, record hypotheses, and challenge ideas before treating them as conclusions.
+
+The repository contains a Python command-line assistant and a FastAPI + React/Vite web MVP. These interfaces expose different parts of the project. Some web views use fallback or demonstration data when services or stored data are unavailable.
+
+Existing NTG documents are research inputs. Their inclusion does not establish that the hypotheses they contain have been proved. Importing a document retrieves context; it does not train model weights.
+
+## Start here
+
+```bash
+git clone https://github.com/danielzoa/deepstructureai.git
+cd deepstructureai
+python -m venv .venv
+```
+
+Activate the environment:
+
+```powershell
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+```
+
+```bash
+# macOS / Linux
+source .venv/bin/activate
+```
+
+Copy `.env.example` to `.env` using your file manager or shell. Configure only the providers you intend to use. Provider-backed requests may consume billable API usage; missing providers can fall back to other configured providers or mock responses.
+
+### Command-line assistant
+
+From the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python agent.py
+```
+
+See the Portuguese command reference below for memory, laboratory, graph, and article workflows.
+
+### Web MVP
+
+From the repository root:
+
+```bash
+python -m pip install -r backend/requirements.txt
+cd backend
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+In another terminal, from the repository root:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite. The frontend is configured for the API at `http://localhost:8000` through `VITE_API_URL`.
+
+[Web setup and provider routing](README_MVP.md) · [Backend notes](backend/README.md) · [Frontend notes](frontend/README.md)
+
+## Repository map
+
+| Path | Purpose |
+|---|---|
+| `agent.py` | CLI entry point |
+| `deepstructure.py` and `core/` | Research assistant and supporting modules |
+| `backend/app/` | FastAPI routes and services |
+| `frontend/src/` | React interface |
+| `.env.example` | Provider and local server configuration |
+| `tests/` | Python test suite |
+| `docs/` | Deployment and development references |
+| `SECURITY.md` | Existing security guidance |
+
+## Data and model boundaries
+
+Storage is local for several research features, but configured model and embedding providers can receive prompts, document content, or memory queries. Read the relevant workflow before importing sensitive material.
+
+The existing CLI memory workflow requires explicit save commands and supports forgetting records. The research workflow distinguishes observations, hypotheses, and unsupported claims. These controls are part of the implementation, not a guarantee of model accuracy or complete sensitive-data detection.
+
+## Development checks
+
+With the appropriate dependencies installed:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+For the web frontend:
+
+```bash
+cd frontend
+npm run build
+```
+
+These are contributor commands, not a claim that this checkout has passed them. See [CONTRIBUTING.md](CONTRIBUTING.md) for reporting validation.
+
+## Next improvements
+
+- Add real screenshots distinguishing web demo and connected-provider modes.
+- Document reproducible CLI and web examples.
+- Keep web, CLI, and provider configuration references aligned.
+- Record test results with their commit and environment.
+- Choose and publish a project license with the author's approval.
+
+## License
+
+No project license file is currently included. Public source visibility does not itself grant an open-source license.
+
+## Referência CLI em português
+
+DeepStructureAI é um assistente de pesquisa com memória, documentos e revisão crítica de ideias. A interface web ainda é um MVP; a referência abaixo descreve os comandos do assistente de terminal.
+
 Assistente local de pesquisa com memória, agentes especializados, ferramentas e
 uma base recuperável de conhecimento NTG.
 
