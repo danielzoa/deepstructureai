@@ -35,7 +35,7 @@ class ModelRouter:
         route = self.ROUTES.get(task, self.ROUTES["chat"])
 
         if not self.registry:
-            return route
+            return list(route)
 
         available = []
         for name in route:
